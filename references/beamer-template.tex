@@ -1,0 +1,315 @@
+\documentclass[aspectratio=169,9pt]{beamer}
+
+% --------------------------------------------------
+% Packages & Typography (Compile with XeLaTeX)
+% --------------------------------------------------
+\usepackage{fontspec}
+\setsansfont{Segoe UI}
+\setmainfont{Segoe UI}
+\usefonttheme[onlymath]{serif}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{booktabs,array,tabularx,colortbl}
+\usepackage[open,openlevel=2,numbered=false]{bookmark}
+
+\hypersetup{
+  unicode=true,
+  pdftitle={Tóm tắt kiến thức trọng tâm},
+  pdfauthor={Giải tích},
+  bookmarksopen=true,
+  bookmarksopenlevel=2
+}
+
+% --------------------------------------------------
+% Strict Two-Color Palette (Customize hex values if user requests)
+% --------------------------------------------------
+\definecolor{TealMain}{HTML}{0F8A7E}
+\definecolor{BlueMain}{HTML}{1F77B4}
+\definecolor{TextDark}{HTML}{1E293B}
+
+\setbeamercolor{normal text}{fg=TextDark,bg=white}
+\setbeamercolor{structure}{fg=BlueMain}
+\setbeamercolor{math text}{fg=TextDark}
+\setbeamercolor{itemize item}{fg=TealMain}
+\setbeamercolor{itemize subitem}{fg=BlueMain}
+\setbeamercolor{enumerate item}{fg=BlueMain}
+
+\setbeamersize{text margin left=7mm, text margin right=7mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{itemize item}{\color{TealMain}\rule[0.12ex]{0.85ex}{0.85ex}}
+\setbeamertemplate{itemize subitem}{\color{BlueMain}\rule[0.2ex]{0.65ex}{0.65ex}}
+\setbeamertemplate{enumerate item}{\textcolor{BlueMain}{\textbf{\insertenumlabel.}}}
+
+% Tight vertical & math display spacing
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\setlength{\leftmargini}{1.2em}
+\setlength{\parskip}{2pt}
+
+% --------------------------------------------------
+% Section Badge Macro
+% --------------------------------------------------
+\newcommand{\secbadge}{}
+\newcommand{\setsec}[1]{\renewcommand{\secbadge}{#1}}
+\setsec{1}
+
+% --------------------------------------------------
+% Frame Header & Footer
+% IMPORTANT: Single-color horizontal rules ONLY (#1F77B4)!
+% IMPORTANT: Footer uses wd=\paperwidth with leftskip=7mm, rightskip=7mm
+%            so text, divider rule, and page badge align with the 7mm body margins.
+% --------------------------------------------------
+\setbeamertemplate{frametitle}{%
+  \vspace*{2.2mm}%
+  \begin{beamercolorbox}[wd=\textwidth,leftskip=0pt,rightskip=0pt]{frametitle}%
+    \ifx\secbadge\empty\else%
+      \tikz[baseline=(b.base)]{\node[fill=TealMain,text=white,font=\bfseries\scriptsize,inner xsep=5pt,inner ysep=2.5pt,rounded corners=0pt](b){\secbadge};}\hspace{5pt}%
+    \fi%
+    {\large\bfseries\color{BlueMain}\insertframetitle}%
+    \vspace{2.5pt}\par%
+    \nointerlineskip%
+    {\color{BlueMain}\rule{\textwidth}{1.5pt}}%
+  \end{beamercolorbox}%
+  \vspace*{-1.5mm}%
+}
+
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=7mm,rightskip=7mm,ht=6mm,dp=2.2mm]{footline}%
+    {\color{BlueMain!45!white}\rule{\dimexpr\paperwidth-14mm\relax}{0.5pt}}\vspace{1.2mm}\par%
+    \noindent{\scriptsize\color{TextDark!75} Giải tích 1 \;\textcolor{TealMain}{\textbf{|}}\; Chương mẫu: Kiểm thử đầy đủ thành phần}%
+    \hfill%
+    \tikz[baseline=(p.base)]{\node[fill=BlueMain,text=white,font=\bfseries\scriptsize,inner xsep=5pt,inner ysep=2pt,rounded corners=0pt](p){\insertframenumber\,/\,\inserttotalframenumber};}%
+  \end{beamercolorbox}%
+}
+
+% --------------------------------------------------
+% Seamless Two-Rectangle Boxes (Matches resources/sample-reference.pdf)
+% Top rectangle: solid bold white-text header; Bottom rectangle: ~9% tint body.
+% ZERO outer border, ZERO gap, ZERO divider line between top & bottom.
+% --------------------------------------------------
+% 1. Definition / Formula / Procedure Box (BlueMain)
+\newtcolorbox{defbox}[2][]{%
+  enhanced,
+  frame hidden,
+  sharp corners,
+  arc=0pt, outer arc=0pt,
+  boxrule=0pt,
+  toprule=0pt, bottomrule=0pt, leftrule=0pt, rightrule=0pt,
+  titlerule=0pt,
+  colbacktitle=BlueMain,
+  coltitle=white,
+  colback=BlueMain!9!white,
+  fonttitle=\bfseries\small\color{white},
+  before title={\setbeamercolor{math text}{fg=white}},
+  left=7pt, right=7pt, top=5pt, bottom=5pt,
+  toptitle=3.5pt, bottomtitle=3.5pt,
+  boxsep=0pt,
+  before skip=2.5pt, after skip=2.5pt,
+  title={#2},
+  #1
+}
+
+% 2. Theorem / Rule / Key Idea Box (TealMain)
+\newtcolorbox{thmbox}[2][]{%
+  enhanced,
+  frame hidden,
+  sharp corners,
+  arc=0pt, outer arc=0pt,
+  boxrule=0pt,
+  toprule=0pt, bottomrule=0pt, leftrule=0pt, rightrule=0pt,
+  titlerule=0pt,
+  colbacktitle=TealMain,
+  coltitle=white,
+  colback=TealMain!9!white,
+  fonttitle=\bfseries\small\color{white},
+  before title={\setbeamercolor{math text}{fg=white}},
+  left=7pt, right=7pt, top=5pt, bottom=5pt,
+  toptitle=3.5pt, bottomtitle=3.5pt,
+  boxsep=0pt,
+  before skip=2.5pt, after skip=2.5pt,
+  title={#2},
+  #1
+}
+
+% 3. Solved Example Box (Same seamless 2-rectangle style; selectable BlueMain/TealMain)
+\newtcolorbox{exbox}[2][BlueMain]{%
+  enhanced,
+  frame hidden,
+  sharp corners,
+  arc=0pt, outer arc=0pt,
+  boxrule=0pt,
+  toprule=0pt, bottomrule=0pt, leftrule=0pt, rightrule=0pt,
+  titlerule=0pt,
+  colbacktitle=#1,
+  coltitle=white,
+  colback=#1!9!white,
+  fonttitle=\bfseries\small\color{white},
+  before title={\setbeamercolor{math text}{fg=white}},
+  left=7pt, right=7pt, top=5pt, bottom=5pt,
+  toptitle=3.5pt, bottomtitle=3.5pt,
+  boxsep=0pt,
+  before skip=2.5pt, after skip=2.5pt,
+  title={#2}
+}
+
+% 4. Note / Key Takeaway Bar: Two Horizontal Touching Rectangles
+% Slim decorative left rectangle (2.2pt, like Markdown ">") + ~9% tint body rectangle.
+\newtcolorbox{notebar}[1][TealMain]{%
+  enhanced,
+  frame hidden,
+  sharp corners,
+  arc=0pt, outer arc=0pt,
+  boxrule=0pt,
+  colback=#1!9!white,
+  borderline west={2.2pt}{0pt}{#1},
+  left=7pt, right=6pt, top=4pt, bottom=4pt,
+  boxsep=0pt,
+  before skip=3pt, after skip=2pt,
+  fontupper=\footnotesize
+}
+
+% 5. Figure / Illustration Bar: Same horizontal 2-rectangle style as notebar
+\newtcolorbox{figbar}[1][BlueMain]{%
+  enhanced,
+  frame hidden,
+  sharp corners,
+  arc=0pt, outer arc=0pt,
+  boxrule=0pt,
+  colback=#1!9!white,
+  borderline west={2.2pt}{0pt}{#1},
+  left=7pt, right=6pt, top=4pt, bottom=4pt,
+  boxsep=0pt,
+  before skip=2.5pt, after skip=2.5pt,
+  fontupper=\scriptsize
+}
+
+% Inline square highlight box for key equations (transparent background)
+\newcommand{\fboxhl}[1]{%
+  \tikz[baseline=(x.base)]{\node[draw=TealMain,line width=0.8pt,fill=none,inner sep=4pt,rounded corners=0pt](x){$#1$};}%
+}
+
+\begin{document}
+
+% ==================================================
+% SLIDE 1: TRANG BÌA (Cover)
+% ==================================================
+\bookmark[page=1,level=2]{Trang bìa}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+  % Left vertical accent strip
+  \fill[BlueMain] (current page.north west) rectangle ([xshift=6mm]current page.south west);
+  \fill[TealMain] ([xshift=6mm]current page.north west) rectangle ([xshift=8.5mm]current page.south west);
+
+  % Top-right crisp square geometric accent
+  \fill[BlueMain!12!white] ([xshift=-28mm,yshift=-14mm]current page.north east) rectangle ([xshift=-14mm]current page.north east);
+  \fill[TealMain!15!white] ([xshift=-14mm,yshift=-14mm]current page.north east) rectangle (current page.north east);
+  \fill[BlueMain] ([xshift=-28mm,yshift=-3mm]current page.north east) rectangle ([xshift=-14mm]current page.north east);
+  \fill[TealMain] ([xshift=-14mm,yshift=-3mm]current page.north east) rectangle (current page.north east);
+
+  % Main title block
+  \node[anchor=north west] at ([xshift=20mm,yshift=-12mm]current page.north west) {%
+    \begin{minipage}{126mm}
+      \tikz{\node[fill=TealMain,text=white,font=\bfseries\small,inner xsep=8pt,inner ysep=3.5pt,rounded corners=0pt]{GIẢI TÍCH 1 \;\textbullet\; TÀI LIỆU TRỌNG TÂM};}\\[5mm]
+      {\fontsize{23}{27}\selectfont\bfseries\color{BlueMain} Bản mẫu kiểm duyệt thiết kế}\\[1.5mm]
+      {\fontsize{17}{21}\selectfont\bfseries\color{TextDark} Đầy đủ thành phần: Hộp, Ghi chú, Hình minh họa \& Phụ lục PDF}\\[4mm]
+      {\color{BlueMain}\rule{126mm}{1.8pt}}\\[4mm]
+      {\normalsize\color{TextDark!85} Tổng hợp gọn theo \textbf{\color{BlueMain}Định nghĩa} $\cdot$ \textbf{\color{TealMain}Định lý} $\cdot$ \textbf{\color{BlueMain}Ví dụ \& Hình minh họa}}
+    \end{minipage}
+  };
+
+  % Bottom info block (Slim 2.2pt horizontal 2-rectangle note bar)
+  \node[anchor=south west] at ([xshift=20mm,yshift=9mm]current page.south west) {%
+    \begin{tcolorbox}[enhanced,frame hidden,sharp corners,width=126mm,boxrule=0pt,colback=BlueMain!9!white,borderline west={2.2pt}{0pt}{TealMain},left=7pt,right=7pt,top=5pt,bottom=5pt,boxsep=0pt]
+      \small
+      \textbf{\color{BlueMain}Kiểm tra nhanh:} Gạch ngang 1 màu $\cdot$ Chân trang cách lề $7\text{ mm}$ $\cdot$ Khung hình minh họa \texttt{figbar} $\cdot$ Bookmark Foxit PDF.
+    \end{tcolorbox}
+  };
+\end{tikzpicture}
+\end{frame}
+
+% ==================================================
+% SLIDE 2: MỤC LỤC TRỌNG TÂM (Clickable Links)
+% ==================================================
+\bookmark[page=2,level=2]{Mục lục trọng tâm}
+\setsec{Mục lục}
+\begin{frame}{Mục lục nhanh (nhấn vào tiêu đề mục để nhảy trang)}
+\small
+\begin{columns}[T,totalwidth=\textwidth]
+  \begin{column}{0.485\textwidth}
+    \begin{defbox}{\hyperlink{sec:demo1}{1.1. Mẫu đầy đủ các hộp kiến thức \& hình minh họa \hfill (Slide 3)}}
+      Xem trực tiếp hộp \textbf{Định nghĩa}, \textbf{Định lý}, \textbf{Ví dụ}, thanh \textbf{Lưu ý} nét mảnh \texttt{2.2pt} và khung \textbf{Hình minh họa} (\texttt{figbar}).
+    \end{defbox}
+  \end{column}
+  \begin{column}{0.485\textwidth}
+    \begin{notebar}[TealMain]
+      \textbf{\color{TealMain}Phụ lục Bookmark PDF:} Trên Foxit PDF / Adobe Reader, mở bảng \textbf{Bookmarks} bên trái để chuyển nhanh giữa \emph{Trang bìa}, \emph{Mục lục} và từng chuyên đề con.
+    \end{notebar}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==================================================
+% SLIDE 3: MẪU ĐẦY ĐỦ THÀNH PHẦN (CÓ HÌNH MINH HỌA)
+% ==================================================
+\section{1.1. Mẫu đầy đủ các hộp kiến thức}
+\subsection{Định nghĩa, Định lý, Ví dụ, Lưu ý và Hình minh họa}
+\setsec{1.1}
+\begin{frame}{Mẫu đầy đủ: Hộp kiến thức, Ghi chú và Hình minh họa}
+\hypertarget{sec:demo1}{}
+\footnotesize
+\begin{columns}[T,totalwidth=\textwidth]
+  \begin{column}{0.485\textwidth}
+    \begin{defbox}{Định nghĩa 1.1: Tích phân bất định (Họ nguyên hàm)}
+      \[\int f(x)\,dx = F(x) + C \qquad \Longleftrightarrow \qquad F'(x) = f(x).\]
+      \textbf{Phân biệt:} Tích phân xác định $\int_a^b f(x)\,dx$ là \textbf{một số}; tích phân bất định $\int f(x)\,dx$ là \textbf{một họ hàm số}.
+    \end{defbox}
+    \begin{thmbox}{Định lý 1.1: Chặn tích phân bằng $\min$--$\max$}
+      Nếu $m \le f(x) \le M$ với mọi $x \in [a,b]$ thì:
+      \[m(b-a) \le \int_a^b f(x)\,dx \le M(b-a).\]
+    \end{thmbox}
+    \begin{notebar}[TealMain]
+      \textbf{\color{TealMain}Lưu ý:} Thanh ghi chú và khung hình minh họa đều dùng chung kiểu 2 ô chữ nhật xếp ngang với vạch trái mảnh \texttt{2.2pt}.
+    \end{notebar}
+  \end{column}
+  \begin{column}{0.485\textwidth}
+    \begin{exbox}[BlueMain]{Ví dụ 1.1: Ước lượng $\displaystyle\int_0^1 e^{-x^2}\,dx$}
+      Trên $[0,1]$, vì $0 \le x^2 \le 1$ và $e^{-u}$ nghịch biến nên:
+      \[e^{-1} \le e^{-x^2} \le 1 \implies e^{-1} \le \int_0^1 e^{-x^2}\,dx \le 1.\]
+    \end{exbox}
+    \begin{figbar}[BlueMain]
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[
+          width=5.6cm, height=2.95cm,
+          axis lines=middle,
+          xmin=-0.1, xmax=1.18,
+          ymin=0, ymax=1.22,
+          xtick={0,1}, ytick={0.368,1},
+          yticklabels={$e^{-1}$,$1$},
+          tick label style={font=\scriptsize},
+          title={\scriptsize\color{BlueMain}$y = e^{-x^2}$},
+          title style={yshift=-5pt},
+          clip=true
+        ]
+          \addplot[TealMain!18, draw=none, domain=0:1, samples=30] {exp(-x^2)} \closedcycle;
+          \addplot[BlueMain, very thick, domain=0:1, samples=40] {exp(-x^2)};
+          \addplot[TealMain, thick, dashed, domain=0:1] {1};
+          \addplot[TealMain, thick, dashed, domain=0:1] {0.3679};
+        \end{axis}
+      \end{tikzpicture}
+      \par\vspace{1pt}
+      \textbf{\color{BlueMain}Hình minh họa:} Chặn diện tích dưới $y=e^{-x^2}$ giữa $e^{-1}$ và $1$.
+    \end{figbar}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\end{document}
